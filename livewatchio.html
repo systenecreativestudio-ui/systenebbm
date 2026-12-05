@@ -24,6 +24,59 @@
       position: absolute;
       inset: 0;
     }
+
+    /* YouTube subscribe button */
+    .youtube-subscribe {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      background: #ff0033;
+      color: #fff;
+      padding: 13px 22px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      margin: 15px 0;
+    }
+
+    .youtube-subscribe:hover {
+      background: #cc0029;
+    }
+
+    /* Live chat section */
+    .youtube-chat {
+      margin-top: 22px;
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .chat-heading {
+      padding: 15px;
+      border-bottom: 1px solid #ddd;
+      font-weight: 700;
+    }
+
+    .chat-frame {
+      width: 100%;
+      height: 550px;
+      border: 0;
+      display: block;
+    }
+
+    .chat-note {
+      padding: 10px 15px;
+      font-size: 12px;
+      color: #777;
+    }
+
+    @media (max-width: 600px) {
+      .chat-frame {
+        height: 450px;
+      }
+    }
   </style>
 </head>
 
@@ -50,7 +103,7 @@
     <p class="eyebrow">BIGGBOSSM LIVE</p>
     <h1>Live fan stream</h1>
     <p class="muted">
-      Watch the authorised embedded stream and join the discussion.
+      Watch the live stream and join our fan community.
     </p>
   </div>
 
@@ -58,19 +111,46 @@
 
     <section>
 
-      <!-- YOUTUBE VIDEO PLAYER -->
+      <!-- LIVE VIDEO PLAYER -->
       <div class="video-frame">
-        <iframe src='https://ssh101.com/securelive/index.php?id=vbmsc' frameborder='0' scrolling='no' align='middle' width='852' height='480' webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>
+        <iframe
+          src="https://ssh101.com/securelive/index.php?id=vbmsc"
+          title="BiggBossM Live Player"
+          allow="autoplay; fullscreen; picture-in-picture"
+          allowfullscreen>
+        </iframe>
       </div>
 
-      <div class="actions">
+      <!-- YOUTUBE SUBSCRIBE BUTTON -->
+      <a class="youtube-subscribe"
+         href="https://www.youtube.com/@BiggbossMs8?sub_confirmation=1"
+         target="_blank"
+         rel="noopener">
+        ▶ SUBSCRIBE TO BIGGBOSSM
+      </a>
 
-        <a class="btn primary"
-           href="https://www.youtube.com/@BiggbossMs8?sub_confirmation=1"
-           target="_blank"
-           rel="noopener">
-          SUBSCRIBE ON YOUTUBE
-        </a>
+      <!-- YOUTUBE LIVE CHAT -->
+      <div class="youtube-chat">
+
+        <div class="chat-heading">
+          💬 Live Chat – BiggBossM Community
+        </div>
+
+        <iframe
+          class="chat-frame"
+          src="https://www.youtube.com/live_chat?v=YOUR_YOUTUBE_LIVE_VIDEO_ID&embed_domain=YOUR_WEBSITE_DOMAIN"
+          title="BiggBossM YouTube Live Chat"
+          allowfullscreen>
+        </iframe>
+
+        <div class="chat-note">
+          Join the discussion using your YouTube account.
+        </div>
+
+      </div>
+
+      <!-- OTHER ACTIONS -->
+      <div class="actions">
 
         <a class="btn" href="updates.html">
           NEXT LINK
@@ -84,6 +164,7 @@
 
     </section>
 
+    <!-- RIGHT SIDE FAN PANEL -->
     <aside class="panel side-panel">
 
       <h2>🗳️ Fan vote</h2>
