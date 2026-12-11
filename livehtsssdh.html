@@ -1,0 +1,409 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>BIGGBOSSM LIVE</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #0f0f0f;
+  color: #fff;
+  font-family: Arial, sans-serif;
+}
+
+/* COMPACT HEADER */
+
+.header {
+  height: 58px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #111;
+  border-bottom: 1px solid #292929;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: white;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 18px;
+}
+
+.brand-mark {
+  background: #ff0033;
+  padding: 8px;
+  border-radius: 7px;
+}
+
+.subscribe {
+  background: #ff0033;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 12px;
+  padding: 11px 13px;
+  border-radius: 5px;
+}
+
+/* REMOVE LARGE HEADER SPACES */
+
+nav,
+.page-heading,
+footer,
+.side-panel,
+.notice {
+  display: none !important;
+}
+
+.page {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.live-layout {
+  display: block;
+  width: 100%;
+}
+
+.live-layout section {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* VIDEO PLAYER */
+
+.video-frame {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  position: relative;
+  overflow: hidden;
+}
+
+.video-frame iframe {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  border: 0;
+}
+
+/* VIDEO INFORMATION */
+
+.video-info {
+  padding: 12px;
+  background: #111;
+}
+
+.video-title {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0 0 10px;
+}
+
+.live-status {
+  color: #ff334f;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* SUBSCRIBE BUTTON */
+
+.subscribe-row {
+  padding: 5px 12px 12px;
+}
+
+.youtube-subscribe {
+  display: block;
+  width: 100%;
+  text-align: center;
+  background: #ff0033;
+  color: #fff;
+  text-decoration: none;
+  padding: 13px;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+/* CHAT WINDOW */
+
+.youtube-chat {
+  margin: 0;
+  width: 100%;
+  background: #0f0f0f;
+  border-top: 1px solid #303030;
+}
+
+/* COLLAPSIBLE CHAT HEADER */
+
+.chat-toggle {
+  list-style: none;
+  cursor: pointer;
+  padding: 15px 13px;
+  background: #181818;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.chat-toggle::-webkit-details-marker {
+  display: none;
+}
+
+.chat-toggle::after {
+  content: "▼";
+  color: #aaa;
+  font-size: 12px;
+}
+
+.youtube-chat[open] .chat-toggle::after {
+  content: "▲";
+}
+
+.chat-body {
+  background: #0f0f0f;
+}
+
+.chat-heading {
+  padding: 10px 13px;
+  color: #aaa;
+  font-size: 12px;
+  border-bottom: 1px solid #303030;
+}
+
+.chat-frame {
+  width: 100%;
+  height: 500px;
+  display: block;
+  border: 0;
+  background: #0f0f0f;
+}
+
+.chat-note {
+  padding: 10px;
+  text-align: center;
+  color: #888;
+  font-size: 11px;
+  background: #181818;
+}
+
+/* NEXT LINK */
+
+.actions {
+  padding: 12px;
+}
+
+.btn {
+  display: block;
+  padding: 13px;
+  text-align: center;
+  color: white;
+  background: #272727;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+/* MOBILE PORTRAIT */
+
+@media (max-width: 600px) {
+
+  .header {
+    height: 54px;
+    padding: 0 10px;
+  }
+
+  .brand {
+    font-size: 16px;
+  }
+
+  .brand-mark {
+    padding: 7px;
+  }
+
+  .subscribe {
+    font-size: 11px;
+    padding: 10px;
+  }
+
+  .video-frame {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 0;
+  }
+
+  .video-info {
+    padding: 10px;
+  }
+
+  .youtube-chat {
+    border-radius: 0;
+  }
+
+  .chat-frame {
+    height: 65vh;
+    min-height: 400px;
+    max-height: 650px;
+  }
+
+  .actions {
+    padding: 10px;
+  }
+}
+
+/* DESKTOP */
+
+@media (min-width: 900px) {
+
+  .page {
+    max-width: 1000px;
+    margin: auto;
+  }
+
+  .video-frame {
+    border-radius: 8px;
+  }
+
+  .chat-frame {
+    height: 550px;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- COMPACT HEADER -->
+
+<header class="header">
+
+  <a class="brand" href="index.html">
+    <span class="brand-mark">BB</span>
+    BIGGBOSSM
+  </a>
+
+  <a class="subscribe"
+     href="https://www.youtube.com/@BiggbossMs8?sub_confirmation=1"
+     target="_blank"
+     rel="noopener">
+    ▶ SUBSCRIBE
+  </a>
+
+</header>
+
+<main class="page">
+
+<div class="live-layout">
+
+<section>
+
+<!-- LIVE VIDEO PLAYER -->
+
+<div class="video-frame">
+
+  <iframe
+    src="https://ssh101.com/securelive/index.php?id=vbmsc"
+    title="BiggBossM Live Player"
+    allow="autoplay; fullscreen; picture-in-picture"
+    allowfullscreen>
+  </iframe>
+
+</div>
+
+<!-- VIDEO DETAILS -->
+
+<div class="video-info">
+
+  <p class="video-title">
+    🔴 BIGGBOSSM LIVE 24/7
+  </p>
+
+  <span class="live-status">
+    ● LIVE FAN STREAM
+  </span>
+
+</div>
+
+<!-- SUBSCRIBE BUTTON -->
+
+<div class="subscribe-row">
+
+  <a class="youtube-subscribe"
+     href="https://www.youtube.com/@BiggbossMs8?sub_confirmation=1"
+     target="_blank"
+     rel="noopener">
+
+     ▶ SUBSCRIBE TO BIGGBOSSM
+
+  </a>
+
+</div>
+
+<!-- YOUTUBE CHAT DROPDOWN -->
+
+<details class="youtube-chat" open>
+
+  <summary class="chat-toggle">
+
+    <span>💬 LIVE CHAT – BIGGBOSSM COMMUNITY</span>
+
+  </summary>
+
+  <div class="chat-body">
+
+    <div class="chat-heading">
+      Live discussion · Top chat
+    </div>
+
+    <iframe
+      class="chat-frame"
+      src="https://www.youtube.com/live_chat?v=cL4TokxsCpM&amp;embed_domain=systenecreativestudio-ui.github.io"
+      title="BiggBossM Live Chat"
+      allow="autoplay">
+    </iframe>
+
+    <div class="chat-note">
+      Sign in to YouTube to join the live discussion.
+    </div>
+
+  </div>
+
+</details>
+
+<!-- NEXT LINK -->
+
+<div class="actions">
+
+  <a class="btn"
+     href="https://youtu.be/UNQXGDLSmlM">
+     NEXT LIVE LINK →
+  </a>
+
+</div>
+
+</section>
+
+</div>
+</main>
+
+</body>
+</html>
