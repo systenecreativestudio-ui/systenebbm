@@ -514,28 +514,33 @@ signInAnonymously(auth).then((credential) => {
   });
 
   // REALTIME VISITOR COUNT
-  onValue(visitorsRef, (snapshot) => {
+ onValue(visitorsRef, (snapshot) => {
 
-    let count = 0;
+  let count = 0;
 
-    snapshot.forEach((user) => {
-      count += user.numChildren();
+  snapshot.forEach((user) => {
+
+    user.forEach((connection) => {
+      if (connection.val() === true) {
+        count++;
+      }
     });
 
-    if (counter) {
-      counter.textContent = count;
-    }
-
-  }, (error) => {
-    console.error("Counter error:", error);
   });
 
-}).catch((error) => {
-
-  console.error("Firebase authentication error:", error);
+  console.log("Firebase visitor count:", count);
+  console.log("Database data:", snapshot.val());
 
   if (counter) {
-    counter.textContent = "Offline";
+    counter.textContent = count;
+  }
+
+}, (error) => {
+
+  console.error("Counter error:", error);
+
+  if (counter) {
+    counter.textContent = "Error";
   }
 
 });
