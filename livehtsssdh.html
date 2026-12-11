@@ -485,6 +485,7 @@ const counter = document.getElementById("liveVisitorCount");
 const visitorsRef = ref(db, "liveVisitors");
 const connectedRef = ref(db, ".info/connected");
 
+
 // ANONYMOUS AUTHENTICATION
 signInAnonymously(auth).then((credential) => {
 
@@ -496,6 +497,7 @@ signInAnonymously(auth).then((credential) => {
     if (snapshot.val() !== true) return;
 
     try {
+
       // CREATE VISITOR CONNECTION
       const visitorRef = push(
         ref(db, "liveVisitors/" + uid)
@@ -507,6 +509,8 @@ signInAnonymously(auth).then((credential) => {
       // REGISTER VISITOR
       await set(visitorRef, true);
 
+      console.log("Visitor registered:", uid);
+
     } catch (error) {
       console.error("Visitor registration error:", error);
     }
@@ -514,36 +518,49 @@ signInAnonymously(auth).then((credential) => {
   });
 
   // REALTIME VISITOR COUNT
- onValue(visitorsRef, (snapshot) => {
+  onValue(visitorsRef, (snapshot) => {
 
-  let count = 0;
+    let count = 0;
 
-  snapshot.forEach((user) => {
+    snapshot.forEach((user) => {
 
-    user.forEach((connection) => {
-      if (connection.val() === true) {
-        count++;
-      }
+      user.forEach((connection) => {
+
+        if (connection.val() === true) {
+          count++;
+        }
+
+      });
+
     });
+
+    console.log("Firebase visitor count:", count);
+    console.log("Database data:", snapshot.val());
+
+    if (counter) {
+      counter.textContent = count;
+    }
+
+  }, (error) => {
+
+    console.error("Counter error:", error);
+
+    if (counter) {
+      counter.textContent = "Error";
+    }
 
   });
 
-  console.log("Firebase visitor count:", count);
-  console.log("Database data:", snapshot.val());
+}).catch((error) => {
+
+  console.error("Firebase authentication error:", error);
 
   if (counter) {
-    counter.textContent = count;
-  }
-
-}, (error) => {
-
-  console.error("Counter error:", error);
-
-  if (counter) {
-    counter.textContent = "Error";
+    counter.textContent = "Offline";
   }
 
 });
+
 </script>
 
 </body>
