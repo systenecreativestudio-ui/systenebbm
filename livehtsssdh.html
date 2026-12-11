@@ -141,6 +141,47 @@ footer,
   font-weight: 800;
 }
 
+  .visitor-counter {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: #252525;
+  padding: 9px 10px;
+  border-radius: 6px;
+  color: white;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.visitor-dot {
+  width: 8px;
+  height: 8px;
+  background: #ff0033;
+  border-radius: 50%;
+  animation: visitorPulse 1.2s infinite;
+}
+
+.visitor-label {
+  color: #ff334f;
+  font-size: 10px;
+}
+
+@keyframes visitorPulse {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.header {
+  gap: 6px;
+}
+
+@media(max-width: 400px) {
+  .visitor-counter {
+    padding: 8px 6px;
+    font-size: 11px;
+  }
+}
 
 /* YOUTUBE CHAT - BLACK NIGHT MODE */
 
