@@ -442,5 +442,102 @@ footer,
 </div>
 </main>
 
+<script type="module">
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+
+import {
+  getDatabase,
+  ref,
+  onValue,
+  onDisconnect,
+  push,
+  set
+} from
+"https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+
+import {
+  getAuth,
+  signInAnonymously
+} from
+"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+// FIREBASE CONFIG
+const firebaseConfig = {
+  apiKey: "YOUR_ACTUAL_API_KEY",
+  authDomain: "biggbossm-9b0a7.firebaseapp.com",
+  databaseURL: "https://biggbossm-9b0a7-default-rtdb.firebaseio.com",
+  projectId: "biggbossm-9b0a7",
+  storageBucket: "biggbossm-9b0a7.firebasestorage.app",
+  messagingSenderId: "568356113099",
+  appId: "1:568356113099:web:711bcbab21d69a0610e94e"
+};
+
+// INITIALIZE
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+const auth = getAuth(app);
+
+const counter = document.getElementById("liveVisitorCount");
+
+const visitorsRef = ref(db, "liveVisitors");
+const connectedRef = ref(db, ".info/connected");
+
+// ANONYMOUS AUTHENTICATION
+signInAnonymously(auth).then((credential) => {
+
+  const uid = credential.user.uid;
+
+  // CHECK DATABASE CONNECTION
+  onValue(connectedRef, async (snapshot) => {
+
+    if (snapshot.val() !== true) return;
+
+    try {
+      // CREATE VISITOR CONNECTION
+      const visitorRef = push(
+        ref(db, "liveVisitors/" + uid)
+      );
+
+      // AUTOMATICALLY REMOVE ON DISCONNECT
+      await onDisconnect(visitorRef).remove();
+
+      // REGISTER VISITOR
+      await set(visitorRef, true);
+
+    } catch (error) {
+      console.error("Visitor registration error:", error);
+    }
+
+  });
+
+  // REALTIME VISITOR COUNT
+  onValue(visitorsRef, (snapshot) => {
+
+    let count = 0;
+
+    snapshot.forEach((user) => {
+      count += user.numChildren();
+    });
+
+    if (counter) {
+      counter.textContent = count;
+    }
+
+  }, (error) => {
+    console.error("Counter error:", error);
+  });
+
+}).catch((error) => {
+
+  console.error("Firebase authentication error:", error);
+
+  if (counter) {
+    counter.textContent = "Offline";
+  }
+
+});
+</script>
+
 </body>
 </html>
