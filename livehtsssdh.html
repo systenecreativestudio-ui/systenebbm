@@ -141,22 +141,23 @@ footer,
   font-weight: 800;
 }
 
-/* CHAT WINDOW */
+
+/* YOUTUBE CHAT - BLACK NIGHT MODE */
 
 .youtube-chat {
   margin: 0;
   width: 100%;
-  background: #0f0f0f;
+  background: #0f0f0f !important;
   border-top: 1px solid #303030;
+  color: #fff;
 }
-
-/* COLLAPSIBLE CHAT HEADER */
 
 .chat-toggle {
   list-style: none;
   cursor: pointer;
   padding: 15px 13px;
-  background: #181818;
+  background: #181818 !important;
+  color: #fff !important;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -179,31 +180,30 @@ footer,
 }
 
 .chat-body {
-  background: #0f0f0f;
-}
-
-.chat-heading {
-  padding: 10px 13px;
-  color: #aaa;
-  font-size: 12px;
-  border-bottom: 1px solid #303030;
+  background: #0f0f0f !important;
+  padding: 0;
+  margin: 0;
 }
 
 .chat-frame {
   width: 100%;
-  height: 500px;
+  height: 65vh;
+  min-height: 400px;
+  max-height: 650px;
   display: block;
   border: 0;
-  background: #0f0f0f;
+  background: #0f0f0f !important;
+  color-scheme: dark;
 }
 
-.chat-note {
-  padding: 10px;
-  text-align: center;
-  color: #888;
-  font-size: 11px;
-  background: #181818;
+@media (max-width: 600px) {
+  .chat-frame {
+    height: 65vh;
+    min-height: 400px;
+    max-height: 650px;
+  }
 }
+
 
 /* NEXT LINK */
 
